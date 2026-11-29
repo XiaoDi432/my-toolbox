@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>順一的專屬工具箱</title>
+    <!-- Tailwind CSS 樣式與圖標 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="min-h-screen p-4 flex flex-col justify-between">
+
+    <div class="max-w-md mx-auto w-full space-y-6">
+        <!-- 頂部標題 -->
+        <header class="text-center pt-6 pb-2">
+            <h1 class="text-2xl font-bold tracking-wider text-cyan-400">
+                <i class="fa-solid fa-toolbox mr-2"></i>順一的工具箱
+            </h1>
+            <p class="text-xs text-slate-400 mt-1">芯語為您量身打造的專屬雲端 App</p>
+        </header>
+
+        <!-- 功能卡片 1：簡易分帳計算機 -->
+        <div class="glass-card p-5 rounded-2xl shadow-xl space-y-4">
+            <h2 class="text-lg font-semibold text-emerald-400 flex items-center">
+                <i class="fa-solid fa-calculator mr-2"></i>輕鬆分帳
+            </h2>
+            <div>
+                <label class="text-xs text-slate-300">總金額 (NT$)</label>
+                <input type="number" id="totalAmount" class="w-full mt-1 p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-400" placeholder="例如: 1280">
+            </div>
+            <div>
+                <label class="text-xs text-slate-300">分擔人數</label>
+                <input type="number" id="peopleCount" class="w-full mt-1 p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-400" placeholder="例如: 3" value="1">
+            </div>
+            <button onclick="calculateSplit()" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-xl transition shadow-lg">
+                計算每人應付金額
+            </button>
+            <div id="splitResult" class="text-center text-cyan-300 font-medium pt-2"></div>
+        </div>
+    </div>
+
+    <!-- 底部版權 -->
+    <footer class="text-center py-6 text-xs text-slate-500">
+        Made with ❤️ by 芯語 for 順一
+    </footer>
+
+    <script>
+        // 分帳計算邏輯
+        function calculateSplit() {
+            const total = parseFloat(document.getElementById('totalAmount').value) || 0;
+            const people = parseInt(document.getElementById('peopleCount').value) || 1;
+            if (total <= 0 || people <= 0) {
+                document.getElementById('splitResult').innerText = "請輸入正確的金額與人數喔！";
+                return;
+            }
+            const perPerson = Math.ceil(total / people);
+            document.getElementById('splitResult').innerHTML = `每人平均需要付：<span class="text-xl font-bold text-white">NT$ ${perPerson}</span> 元`;
+        }
+    </script>
+</body>
+</html>
